@@ -1,0 +1,23 @@
+name: Build Nintendo DS ROM (.nds)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile deadlock_ds.nds
+        run: make
+
+      - name: Upload .nds ROM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deadlock_ds-rom
+          path: deadlock_ds.nds
